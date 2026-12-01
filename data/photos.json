@@ -1,6 +1,89 @@
 {
   "images": [
     {
+      "src": "static/img/photography/EVENT_LONDON_AI_TOUR_211026-17_20261201_213721_907_1600w.webp",
+      "srcset": "static/img/photography/EVENT_LONDON_AI_TOUR_211026-17_20261201_213721_907_480w.webp 480w, static/img/photography/EVENT_LONDON_AI_TOUR_211026-17_20261201_213721_907_960w.webp 960w, static/img/photography/EVENT_LONDON_AI_TOUR_211026-17_20261201_213721_907_1600w.webp 1600w, static/img/photography/EVENT_LONDON_AI_TOUR_211026-17_20261201_213721_907_2400w.webp 2400w",
+      "w": 1600,
+      "h": 1067,
+      "full": "static/img/photography/EVENT_LONDON_AI_TOUR_211026-17_20261201_213721_907_2400w.webp",
+      "exif": {
+        "camera": "SONY ILCE-7M4",
+        "lens": "SAMYANG AF 85mm F1.4",
+        "iso": "ISO 125",
+        "shutter": "1/100s",
+        "aperture": "f/1.4"
+      }
+    },
+    {
+      "src": "static/img/photography/EVENT_CAB_Day_02_250926-31_20261201_213212_320_1600w.webp",
+      "srcset": "static/img/photography/EVENT_CAB_Day_02_250926-31_20261201_213212_320_480w.webp 480w, static/img/photography/EVENT_CAB_Day_02_250926-31_20261201_213212_320_960w.webp 960w, static/img/photography/EVENT_CAB_Day_02_250926-31_20261201_213212_320_1600w.webp 1600w, static/img/photography/EVENT_CAB_Day_02_250926-31_20261201_213212_320_2400w.webp 2400w",
+      "w": 1600,
+      "h": 1067,
+      "full": "static/img/photography/EVENT_CAB_Day_02_250926-31_20261201_213212_320_2400w.webp",
+      "exif": {
+        "camera": "SONY ILCE-7M4",
+        "lens": "SAMYANG AF 85mm F1.4",
+        "iso": "ISO 100",
+        "shutter": "1/500s",
+        "aperture": "f/1.4"
+      }
+    },
+    {
+      "src": "static/img/photography/EVENT_CAB_DAY01_250926-02_20261201_213049_343_1600w.webp",
+      "srcset": "static/img/photography/EVENT_CAB_DAY01_250926-02_20261201_213049_343_480w.webp 480w, static/img/photography/EVENT_CAB_DAY01_250926-02_20261201_213049_343_960w.webp 960w, static/img/photography/EVENT_CAB_DAY01_250926-02_20261201_213049_343_1600w.webp 1600w, static/img/photography/EVENT_CAB_DAY01_250926-02_20261201_213049_343_2400w.webp 2400w",
+      "w": 1600,
+      "h": 1067,
+      "full": "static/img/photography/EVENT_CAB_DAY01_250926-02_20261201_213049_343_2400w.webp",
+      "exif": {
+        "camera": "SONY ILCE-7M4",
+        "lens": "----",
+        "iso": "ISO 64",
+        "shutter": "1/1000s"
+      }
+    },
+    {
+      "src": "static/img/photography/EVENT_CAB_DAY01_250926-15_20261201_213014_251_1600w.webp",
+      "srcset": "static/img/photography/EVENT_CAB_DAY01_250926-15_20261201_213014_251_480w.webp 480w, static/img/photography/EVENT_CAB_DAY01_250926-15_20261201_213014_251_960w.webp 960w, static/img/photography/EVENT_CAB_DAY01_250926-15_20261201_213014_251_1600w.webp 1600w, static/img/photography/EVENT_CAB_DAY01_250926-15_20261201_213014_251_2400w.webp 2400w",
+      "w": 1600,
+      "h": 1067,
+      "full": "static/img/photography/EVENT_CAB_DAY01_250926-15_20261201_213014_251_2400w.webp",
+      "exif": {
+        "camera": "SONY ILCE-7M4",
+        "lens": "FE 50mm F1.8",
+        "iso": "ISO 1000",
+        "shutter": "1/320s",
+        "aperture": "f/1.8"
+      }
+    },
+    {
+      "src": "static/img/photography/MTE26-48_20261201_212659_670_1600w.webp",
+      "srcset": "static/img/photography/MTE26-48_20261201_212659_670_480w.webp 480w, static/img/photography/MTE26-48_20261201_212659_670_960w.webp 960w, static/img/photography/MTE26-48_20261201_212659_670_1600w.webp 1600w, static/img/photography/MTE26-48_20261201_212659_670_2400w.webp 2400w",
+      "w": 1600,
+      "h": 1067,
+      "full": "static/img/photography/MTE26-48_20261201_212659_670_2400w.webp",
+      "exif": {
+        "camera": "SONY ILCE-7M4",
+        "lens": "SAMYANG AF 85mm F1.4",
+        "iso": "ISO 320",
+        "shutter": "1/125s",
+        "aperture": "f/1.4"
+      }
+    },
+    {
+      "src": "static/img/photography/PATRICK_RUSSO_201126-2_20261201_211939_828_1600w.webp",
+      "srcset": "static/img/photography/PATRICK_RUSSO_201126-2_20261201_211939_828_480w.webp 480w, static/img/photography/PATRICK_RUSSO_201126-2_20261201_211939_828_960w.webp 960w, static/img/photography/PATRICK_RUSSO_201126-2_20261201_211939_828_1600w.webp 1600w, static/img/photography/PATRICK_RUSSO_201126-2_20261201_211939_828_2400w.webp 2400w",
+      "w": 1600,
+      "h": 2400,
+      "full": "static/img/photography/PATRICK_RUSSO_201126-2_20261201_211939_828_2400w.webp",
+      "exif": {
+        "camera": "SONY ILCE-7M4",
+        "lens": "SAMYANG AF 85mm F1.4",
+        "iso": "ISO 320",
+        "shutter": "1/125s",
+        "aperture": "f/1.4"
+      }
+    },
+    {
       "src": "static/img/photography/EVENT_SUMMIT_2026-282_20260612_203522_177_1365w.webp",
       "srcset": "static/img/photography/EVENT_SUMMIT_2026-282_20260612_203522_177_480w.webp 480w, static/img/photography/EVENT_SUMMIT_2026-282_20260612_203522_177_960w.webp 960w, static/img/photography/EVENT_SUMMIT_2026-282_20260612_203522_177_1365w.webp 1365w",
       "w": 1365,
