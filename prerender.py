@@ -159,18 +159,18 @@ def build_block():
     return "\n" + START + "\n" + "\n".join(out) + "\n" + remover + "\n" + END + "\n"
 
 
-def stamp_assets(src):
+def stamp_assets(src, base=None, pattern=r"(?:static|c)/[^\"?#]+\.(?:css|js)"):
     """Give every local stylesheet/script a ?v= fingerprint of its contents.
     GitHub Pages lets browsers keep CSS/JS for 4 hours, so without this a
     publish that changes code shows the old code (with new data) for hours."""
     def repl(m):
         attr, path = m.group(1), m.group(2)
-        f = ROOT / path
+        f = (base or ROOT) / path
         if not f.is_file():
             return m.group(0)
         h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
         return f'{attr}="{path}?v={h}"'
-    return re.sub(r'(href|src)="((?:static|c)/[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?"', repl, src)
+    return re.sub(r'(href|src)="(' + pattern + r')(?:\?v=[^"]*)?"', repl, src)
 
 
 def main():
@@ -185,6 +185,12 @@ def main():
 
     src = stamp_assets(src)
     INDEX.write_text(src, encoding="utf-8")
+    iso = ROOT / "iso" / "index.html"   # the hidden wall's own css/js
+    if iso.exists():
+        isrc = iso.read_text(encoding="utf-8")
+        isrc2 = stamp_assets(isrc, iso.parent, r"iso\.(?:css|js)")
+        if isrc2 != isrc:
+            iso.write_text(isrc2, encoding="utf-8")
     n = block.count("<li>")
     print(f"prerender.py: baked SEO fallback into index.html ({n} films listed).")
 

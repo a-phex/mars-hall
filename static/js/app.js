@@ -190,6 +190,27 @@ function initReveal() {
 // ─────────────────────────────────────────────────────────────
 //  WORK SECTION — large persistent player + highlight bank
 // ─────────────────────────────────────────────────────────────
+// ── The triangle opens the hidden iso wall: a cinder wipe out of the mark, then go
+function initIsoDoor() {
+  const a = document.querySelector('.hero-mark-link');
+  if (!a) return;
+  a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    const r = a.getBoundingClientRect();
+    const veil = document.createElement('div');
+    veil.className = 'iso-portal';
+    veil.style.setProperty('--px', (r.left + r.width / 2) + 'px');
+    veil.style.setProperty('--py', (r.top + r.height / 2) + 'px');
+    document.body.appendChild(veil);
+    requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.add('is-open')));
+    setTimeout(() => { location.href = a.href; }, 520);
+  });
+  // coming back with the browser's Back button: drop the veil
+  addEventListener('pageshow', () => document.querySelectorAll('.iso-portal').forEach(v => v.remove()));
+}
+
 async function loadWork() {
   const data   = await fetch('data/videos.json').then(r => r.json()).catch(() => ({ videos: [] }));
   const videos = data.videos || [];
@@ -1478,6 +1499,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Home — single page
     initNav();
     initReveal();
+    initIsoDoor();
     await loadSiteSettings();
     await Promise.all([loadWork(), loadClients(), loadElectra(), loadPhotography(), loadBTS(), loadAbout(), loadCustomSections()]);
     reorderSections();

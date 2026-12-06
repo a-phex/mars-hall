@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Iso — Ash Marshall</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#c44c16" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../static/img/favicon.png" />
+  <link rel="preload" href="../static/fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="iso.css?v=84702c09" />
+</head>
+<body>
+  <div class="iso-field" id="field" aria-hidden="true"><div class="iso-grid"></div></div>
+  <img class="iso-word" src="../static/img/logo-marshall-white.png" alt="" aria-hidden="true" />
+
+  <header class="iso-top">
+    <a class="iso-home" href="../" aria-label="Back to mars-hall.uk"><img src="../static/img/logo-mark-white.png?v=2" alt="" width="389" height="364" /><span>Back</span></a>
+    <div class="iso-tools">
+      <span class="iso-count" id="count"></span>
+      <button class="iso-btn" id="shuffle" type="button">Shuffle</button>
+    </div>
+  </header>
+
+  <main class="iso-wall" id="wall" aria-label="Isometric drawings by Ash Marshall"></main>
+
+  <div class="iso-focus" id="focus" hidden><p class="iso-focus-title" id="focusTitle"></p></div>
+  <p class="iso-hint" id="hint">Drag them about · double-click one to look closer · space to shuffle</p>
+
+  <script src="iso.js?v=f57d35d5"></script>
+  <script src="../static/js/stats.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* Iso — the hidden wall behind the hero triangle. Loud on purpose:
+   the site's one accent turned into the whole room. */
+@font-face { font-family:'Satoshi'; src:url('../static/fonts/satoshi-900.woff2') format('woff2'); font-weight:900; font-display:swap; }
+@font-face { font-family:'Plex Mono'; src:url('../static/fonts/plexmono-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+:root { --cinder:#c44c16; --paper:#f4f2ee; --ink:#141312; --mono:'Plex Mono', ui-monospace, monospace; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--cinder); color: var(--paper); overflow: hidden;
+  font: 500 14px/1.4 'Satoshi', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; overscroll-behavior: none;
+  animation: in .5s ease both;
+}
+@keyframes in { from { background: var(--cinder); } }
+
+/* the isometric lattice: 30°, 150° and upright lines, drifting with the pointer */
+.iso-field { position: fixed; inset: -80px; pointer-events: none; }
+.iso-grid {
+  position: absolute; inset: 0;
+  --c: rgba(244,242,238,.11); --s: 46px;
+  background:
+    repeating-linear-gradient(30deg,  transparent 0 calc(var(--s) - 1px), var(--c) calc(var(--s) - 1px) var(--s)),
+    repeating-linear-gradient(150deg, transparent 0 calc(var(--s) - 1px), var(--c) calc(var(--s) - 1px) var(--s)),
+    repeating-linear-gradient(90deg,  transparent 0 calc(var(--s) * 1.1547 - 1px), rgba(244,242,238,.06) calc(var(--s) * 1.1547 - 1px) calc(var(--s) * 1.1547));
+  transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+}
+/* the wordmark, huge and quiet, behind everything */
+.iso-word {
+  position: fixed; left: 50%; top: 52%; width: min(92vw, 1500px); height: auto;
+  transform: translate(-50%, -50%) translate3d(var(--wx, 0px), var(--wy, 0px), 0);
+  opacity: .1; pointer-events: none; user-select: none;
+}
+
+.iso-top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) clamp(16px, 3vw, 32px) 0;
+  pointer-events: none;
+}
+.iso-top > * { pointer-events: auto; }
+.iso-home { display: flex; align-items: center; gap: 10px; color: var(--paper); text-decoration: none; }
+.iso-home img { width: 34px; height: auto; display: block; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.iso-home:hover img { transform: rotate(-120deg) scale(1.08); }
+.iso-home span, .iso-count, .iso-btn, .iso-hint, .iso-focus-title {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+}
+.iso-home span { opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; }
+.iso-home:hover span, .iso-home:focus-visible span { opacity: 1; transform: none; }
+.iso-tools { display: flex; align-items: center; gap: 14px; }
+.iso-count { opacity: .75; }
+.iso-btn {
+  color: var(--cinder); background: var(--paper); border: 0; cursor: pointer;
+  padding: 9px 14px 8px; border-radius: 2px; box-shadow: 0 6px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+.iso-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
+.iso-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
+
+.iso-wall { position: fixed; inset: 0; touch-action: none; }
+.iso-piece {
+  position: absolute; left: 0; top: 0; margin: 0; cursor: grab; user-select: none; -webkit-user-select: none;
+  will-change: transform; touch-action: none;
+}
+.iso-piece img {
+  display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 calc(var(--lift, 1) * 10px) calc(var(--lift, 1) * 14px) rgba(20,19,18,.32));
+  transition: filter .25s;
+}
+/* lens: blur + a touch of dim per piece, racked by iso.js */
+.iso-piece {
+  filter: blur(var(--blur, 0px)) brightness(var(--dim, 1));
+  transition: filter .45s cubic-bezier(.2,.7,.2,1);
+}
+.iso-piece:hover { --lift: 1.8; }
+/* the room goes a little soft too while you're looking at something */
+.iso-grid, .iso-word { transition: filter .45s cubic-bezier(.2,.7,.2,1); }
+body.is-lens .iso-grid { filter: blur(1.5px); }
+body.is-lens .iso-word { filter: blur(5px); }
+/* idle rack-focus: the same lens, pulled slowly */
+body.is-rack .iso-piece, body.is-rack .iso-grid, body.is-rack .iso-word { transition: filter 1.8s cubic-bezier(.45,0,.2,1); }
+@media (prefers-reduced-motion: reduce) { .iso-piece, .iso-grid, .iso-word { transition: none; } }
+.iso-piece.is-held { cursor: grabbing; --lift: 3; }
+.iso-piece.is-held img { filter: drop-shadow(0 30px 28px rgba(20,19,18,.4)); }
+
+/* double-click: look closer */
+.iso-focus {
+  position: fixed; inset: 0; z-index: 8000; background: rgba(20,19,18,.72);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: max(22px, env(safe-area-inset-bottom));
+  animation: fadeIn .25s ease both; cursor: zoom-out;
+}
+.iso-focus[hidden] { display: none; }
+@keyframes fadeIn { from { opacity: 0; } }
+.iso-focus-title { color: var(--paper); opacity: .85; }
+.iso-piece.is-focus { z-index: 8500 !important; cursor: zoom-out; }
+
+.iso-hint {
+  position: fixed; left: clamp(16px, 3vw, 32px); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9000;
+  opacity: .7; transition: opacity .6s; pointer-events: none;
+}
+.iso-hint.is-gone { opacity: 0; }
+.iso-empty {
+  position: fixed; inset: 0; display: grid; place-items: center; text-align: center;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .8;
+}
+@media (hover: none) { .iso-hint { font-size: 10px; } }
+@media (prefers-reduced-motion: reduce) { .iso-home img { transition: none; } }
