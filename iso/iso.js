@@ -237,6 +237,7 @@
     p.el.classList.add('is-focus');
     focusTitle.textContent = p.data.title || '';
     focusEl.hidden = false;
+    document.body.classList.add('is-closeup');
     kick();
   }
   function closeFocus() {
@@ -246,6 +247,7 @@
     p.tx = p.home.x; p.ty = p.home.y;
     p.el.classList.remove('is-focus');
     focusEl.hidden = true;
+    document.body.classList.remove('is-closeup');
     lensOff();
     kick();
   }

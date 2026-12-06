@@ -149,7 +149,8 @@ img { display: block; max-width: 100%; }
 .hero-title .hero-badge { width: auto; height: calc(var(--logo-w) * .2043); }  /* The Multi Media Team: same height as the wordmark */
 /* The triangle is a door: the hidden iso wall. Barely hinted, a little restless on hover. */
 .hero-mark-link { display: block; line-height: 0; cursor: pointer; border-radius: 4px; }
-.hero-mark-link .hero-mark { transition: transform .6s cubic-bezier(.34,1.56,.64,1), filter .3s; }
+/* spin about the triangle's own centre of symmetry (measured from the artwork), not the image box, so it turns in place */
+.hero-mark-link .hero-mark { transform-origin: 46.4% 43.1%; transition: transform .6s cubic-bezier(.34,1.56,.64,1), filter .3s; }
 .hero-mark-link:hover .hero-mark, .hero-mark-link:focus-visible .hero-mark {
   transform: rotate(-120deg) scale(1.06);
   filter: drop-shadow(0 2px 18px rgba(0,0,0,.25)) drop-shadow(0 0 14px rgba(196,76,22,.85));
