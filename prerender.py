@@ -12,6 +12,7 @@ duplication and no flash — it's a fallback for machines only.
 Idempotent: re-run any time content changes (it replaces the region between the
 prerender markers). Run from the repo root:  python3 prerender.py
 """
+import hashlib
 import html
 import json
 import re
@@ -158,6 +159,20 @@ def build_block():
     return "\n" + START + "\n" + "\n".join(out) + "\n" + remover + "\n" + END + "\n"
 
 
+def stamp_assets(src):
+    """Give every local stylesheet/script a ?v= fingerprint of its contents.
+    GitHub Pages lets browsers keep CSS/JS for 4 hours, so without this a
+    publish that changes code shows the old code (with new data) for hours."""
+    def repl(m):
+        attr, path = m.group(1), m.group(2)
+        f = ROOT / path
+        if not f.is_file():
+            return m.group(0)
+        h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        return f'{attr}="{path}?v={h}"'
+    return re.sub(r'(href|src)="((?:static|c)/[^"?#]+\.(?:css|js))(?:\?v=[^"]*)?"', repl, src)
+
+
 def main():
     src = INDEX.read_text(encoding="utf-8")
     block = build_block()
@@ -168,6 +183,7 @@ def main():
         # Insert right after the opening <body ...> tag
         src = re.sub(r"(<body[^>]*>)", r"\1" + block, src, count=1)
 
+    src = stamp_assets(src)
     INDEX.write_text(src, encoding="utf-8")
     n = block.count("<li>")
     print(f"prerender.py: baked SEO fallback into index.html ({n} films listed).")
