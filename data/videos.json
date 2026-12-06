@@ -1,32 +1,122 @@
 {
   "videos": [
     {
-      "title": "Corporate Retreat - 2026",
-      "youtubeId": "hhgp81LHcFM",
-      "sub": "",
+      "title": "2024 Showreel",
+      "youtubeId": "IbJaMDr382k",
+      "sub": "Director / Producer · London",
       "thumb": ""
     },
     {
-      "title": "GrowChamp - Khalid",
-      "youtubeId": "QmTsBGpKNVU",
-      "sub": "",
-      "thumb": ""
+      "title": "West Buckland School — Sustainable Technology",
+      "youtubeId": "4v4yXu3a5Ik",
+      "sub": "Case Study · West Buckland School",
+      "thumb": "",
+      "chapter": "c-case"
     },
     {
       "title": "Oxfordshire Youth Digital Futures: Bridging the Divide",
       "youtubeId": "JYbnYTlZBh4",
       "sub": "",
       "thumb": "",
-      "project": "ph5hqohd",
-      "size": "s"
+      "chapter": "c-case"
     },
     {
       "title": "CASESTUDY DRAGADOS ES EN CAP 180526",
       "youtubeId": "9dbVx1i_BqI",
       "sub": "",
       "thumb": "",
-      "project": "ph5hqohd",
-      "size": "s"
+      "chapter": "c-case"
+    },
+    {
+      "title": "University Hospital Birmingham — IT Security",
+      "youtubeId": "Wdj2cEINk1A",
+      "sub": "Case Study · UHB / Insight",
+      "thumb": "",
+      "chapter": "c-case"
+    },
+    {
+      "title": "Eneco Case Study",
+      "youtubeId": "0k9ziQKiJCY",
+      "sub": "Case Study · Eneco / Insight",
+      "thumb": "",
+      "chapter": "c-case"
+    },
+    {
+      "title": "Aroya Cruises — IT Transformation",
+      "youtubeId": "dg_teS4s_YE",
+      "sub": "Case Study · Aroya Cruises",
+      "thumb": "",
+      "chapter": "c-case"
+    },
+    {
+      "title": "APAX — Digital Wellbeing Journey",
+      "youtubeId": "-3bs08HKUFk",
+      "sub": "Case Study · APAX / Insight",
+      "thumb": "",
+      "chapter": "c-case"
+    },
+    {
+      "title": "Vivent Case Study",
+      "youtubeId": "ivrk_nLl2LM",
+      "sub": "Case Study · Vivent / Insight",
+      "thumb": "",
+      "chapter": "c-case"
+    },
+    {
+      "title": "HP ProBook — Innovation Made Affordable",
+      "youtubeId": "9Z-TO-MqjPA",
+      "sub": "Commercial · HP / Insight",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "Surface Laptop with 5G — Hands On",
+      "youtubeId": "i646SlroC3o",
+      "sub": "Commercial · Microsoft / Insight",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "Surface Laptop 13\" & Surface Pro 12\" Showcase",
+      "youtubeId": "SyLqcxnxJe4",
+      "sub": "Commercial · Microsoft / Insight",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "Microsoft Surface Intel Device Showcase",
+      "youtubeId": "spNSo0P5gQQ",
+      "sub": "Commercial · Microsoft / Insight",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "AMDARIS - IFPI bid asset",
+      "youtubeId": "0VY7THq-szo",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "Data Sovereignty Trilemma Infographic",
+      "youtubeId": "QKVUC_Zr4Qk",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "Discover How Copilot Empowers the Workforce",
+      "youtubeId": "uahIfcXR7F8",
+      "sub": "Commercial · Microsoft / Insight",
+      "thumb": "",
+      "chapter": "c-brand"
+    },
+    {
+      "title": "Corporate Retreat - 2026",
+      "youtubeId": "hhgp81LHcFM",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-events"
     },
     {
       "title": "Gonvarri — Hackathon 2024",
@@ -34,239 +124,163 @@
       "sub": "Event Film · Gonvarri / Insight",
       "thumb": "",
       "layout": "full",
-      "project": "ph5hqohd",
-      "size": "s"
-    },
-    {
-      "title": "University Hospital Birmingham — IT Security",
-      "youtubeId": "Wdj2cEINk1A",
-      "sub": "Case Study · UHB / Insight",
-      "thumb": "",
-      "project": "ph5hqohd",
-      "size": "s"
-    },
-    {
-      "title": "Eneco Case Study",
-      "youtubeId": "0k9ziQKiJCY",
-      "sub": "Case Study · Eneco / Insight",
-      "thumb": "",
-      "project": "ph5hqohd",
-      "size": "s"
-    },
-    {
-      "title": "West Buckland School — Sustainable Technology",
-      "youtubeId": "4v4yXu3a5Ik",
-      "sub": "Case Study · West Buckland School",
-      "thumb": "",
-      "project": "ph5hqohd",
-      "size": "l"
-    },
-    {
-      "title": "Surface Laptop with 5G — Hands On",
-      "youtubeId": "i646SlroC3o",
-      "sub": "Commercial · Microsoft / Insight",
-      "thumb": "",
-      "project": "pmwwg8hbwjm4",
-      "size": "s"
-    },
-    {
-      "title": "Surface Laptop 13\" & Surface Pro 12\" Showcase",
-      "youtubeId": "SyLqcxnxJe4",
-      "sub": "Commercial · Microsoft / Insight",
-      "thumb": "",
-      "project": "pmwwg8hbwjm4",
-      "size": "s"
-    },
-    {
-      "title": "Microsoft Surface Intel Device Showcase",
-      "youtubeId": "spNSo0P5gQQ",
-      "sub": "Commercial · Microsoft / Insight",
-      "thumb": "",
-      "project": "pmwwg8hbwjm4",
-      "size": "s"
-    },
-    {
-      "title": "HP ProBook — Innovation Made Affordable",
-      "youtubeId": "9Z-TO-MqjPA",
-      "sub": "Commercial · HP / Insight",
-      "thumb": "",
-      "project": "pmwwg8hbwjm4",
-      "size": "l"
+      "chapter": "c-events"
     },
     {
       "title": "Insight at Digital Ship Summit 2026",
       "youtubeId": "xjvvkAw_lrY",
       "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "Aroya Cruises — IT Transformation",
-      "youtubeId": "dg_teS4s_YE",
-      "sub": "Case Study · Aroya Cruises",
-      "thumb": ""
-    },
-    {
-      "title": "AMDARIS - IFPI bid asset",
-      "youtubeId": "0VY7THq-szo",
-      "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "Data Sovereignty Trilemma Infographic",
-      "youtubeId": "QKVUC_Zr4Qk",
-      "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-events"
     },
     {
       "title": "Sales Kick-off Event - France",
       "youtubeId": "pBGwKfp6jDI",
       "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-events"
     },
     {
-      "title": "Payment Choice Alliance — PCA Champions",
-      "youtubeId": "-rLrP_p3gDA",
-      "sub": "Social · Payment Choice Alliance",
+      "title": "The AV Awards 2023",
+      "youtubeId": "uvEwHxEwpbw",
+      "sub": "",
       "thumb": "",
-      "project": "pmwwg67mud5s",
-      "size": "s"
+      "chapter": "c-events"
     },
     {
-      "title": "Payment Choice Alliance — Cash in Crisis",
-      "youtubeId": "Wv6DYn_vx8o",
-      "sub": "Social · Payment Choice Alliance",
+      "title": "British Cinematographer - BSCEXPO Overview",
+      "youtubeId": "1qcTkTfqfAw",
+      "sub": "",
       "thumb": "",
-      "project": "pmwwg67mud5s",
-      "size": "s"
+      "chapter": "c-events"
     },
     {
-      "title": "PCA — Ron Delnevo Visits Treorchy",
-      "youtubeId": "GWuewXRDDeg",
-      "sub": "Documentary · Payment Choice Alliance",
+      "title": "PW RESIA 150523",
+      "youtubeId": "DRv6OBm5DjE",
+      "sub": "",
       "thumb": "",
-      "project": "pmwwg67mud5s",
-      "size": "s"
+      "chapter": "c-events"
+    },
+    {
+      "title": "UK Packaging 2022 – judging day",
+      "youtubeId": "gHw2g-VY4BA",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-events"
+    },
+    {
+      "title": "UK Packaging Awards & Luxury Packaging Awards 2019",
+      "youtubeId": "EIzcCTkg8W0",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-events"
+    },
+    {
+      "title": "Elektra Awards 2019 | Electronics Weekly",
+      "youtubeId": "zEM290himyo",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-events"
+    },
+    {
+      "title": "Meet the Buyer on The Street 2019",
+      "youtubeId": "qVVD6kOUs1E",
+      "sub": "",
+      "thumb": "",
+      "chapter": "c-events"
     },
     {
       "title": "PCA   Take Action Now",
       "youtubeId": "VGPCvBv7Nrc",
       "sub": "",
       "thumb": "",
-      "project": "pmwwg67mud5s",
-      "size": "l"
+      "chapter": "c-doc"
     },
     {
-      "title": "Discover How Copilot Empowers the Workforce",
-      "youtubeId": "uahIfcXR7F8",
-      "sub": "Commercial · Microsoft / Insight",
-      "thumb": ""
-    },
-    {
-      "title": "APAX — Digital Wellbeing Journey",
-      "youtubeId": "-3bs08HKUFk",
-      "sub": "Case Study · APAX / Insight",
-      "thumb": ""
-    },
-    {
-      "title": "Vivent Case Study",
-      "youtubeId": "ivrk_nLl2LM",
-      "sub": "Case Study · Vivent / Insight",
-      "thumb": ""
-    },
-    {
-      "title": "2024 Showreel",
-      "youtubeId": "IbJaMDr382k",
-      "sub": "Director / Producer · London",
-      "thumb": ""
-    },
-    {
-      "title": "The AV Awards 2023",
-      "youtubeId": "uvEwHxEwpbw",
+      "title": "GrowChamp - Khalid",
+      "youtubeId": "QmTsBGpKNVU",
       "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-doc"
     },
     {
-      "title": "British Cinematographer - BSCEXPO Overview",
-      "youtubeId": "1qcTkTfqfAw",
-      "sub": "",
-      "thumb": ""
+      "title": "Payment Choice Alliance — PCA Champions",
+      "youtubeId": "-rLrP_p3gDA",
+      "sub": "Social · Payment Choice Alliance",
+      "thumb": "",
+      "chapter": "c-doc"
+    },
+    {
+      "title": "Payment Choice Alliance — Cash in Crisis",
+      "youtubeId": "Wv6DYn_vx8o",
+      "sub": "Social · Payment Choice Alliance",
+      "thumb": "",
+      "chapter": "c-doc"
+    },
+    {
+      "title": "PCA — Ron Delnevo Visits Treorchy",
+      "youtubeId": "GWuewXRDDeg",
+      "sub": "Documentary · Payment Choice Alliance",
+      "thumb": "",
+      "chapter": "c-doc"
     },
     {
       "title": "Pot snacks: depot visit and retailer re-lay with Unilever Partners for Growth",
       "youtubeId": "cUE7lM3JI2s",
       "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "PW RESIA 150523",
-      "youtubeId": "DRv6OBm5DjE",
-      "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "UK Packaging 2022 – judging day",
-      "youtubeId": "gHw2g-VY4BA",
-      "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-doc"
     },
     {
       "title": "Inside the Midwich-equipped PytchAir private jet",
       "youtubeId": "sh-4kRxw0cs",
       "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-doc"
     },
     {
       "title": "Wembley Park Undergoes Digital Upgrade with Eclipse Digital Media and Absen LED",
       "youtubeId": "NdyCD35bjSo",
       "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-doc"
     },
     {
       "title": "Suppliers of New and Used Storage Tanks - Neil Vessey",
       "youtubeId": "a37LF99FpfM",
       "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "UK Packaging Awards & Luxury Packaging Awards 2019",
-      "youtubeId": "EIzcCTkg8W0",
-      "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "Elektra Awards 2019 | Electronics Weekly",
-      "youtubeId": "zEM290himyo",
-      "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-doc"
     },
     {
       "title": "Relocation of a Mayor pump manufacturing online auction over 700 lots",
       "youtubeId": "3jyTN_a8eqY",
       "sub": "",
-      "thumb": ""
-    },
-    {
-      "title": "Meet the Buyer on The Street 2019",
-      "youtubeId": "qVVD6kOUs1E",
-      "sub": "",
-      "thumb": ""
+      "thumb": "",
+      "chapter": "c-doc"
     }
   ],
-  "projects": [
+  "chapters": [
     {
-      "id": "ph5hqohd",
-      "name": "Case Studies",
-      "desc": ""
+      "id": "c-case",
+      "name": "Case studies",
+      "blurb": "Customers telling the story of a project, start to finish."
     },
     {
-      "id": "pmwwg67mud5s",
-      "name": "Payment Choice Alliance",
-      "desc": "A set of really nice freelance videos I worked on with PCA, the payment choice advocacy group through 2022 - 2025. \nA mix of case study and street interview work."
+      "id": "c-brand",
+      "name": "Brand & product",
+      "blurb": "Products in hand: launches, showcases and hands-on films."
     },
     {
-      "id": "pmwwg8hbwjm4",
-      "name": "Microsoft Surface Presenter videos",
-      "desc": "A set of videos I created for a range of Microsoft Surface devices, in which I acted as a tech presenter, showing off the new specifications of each device."
+      "id": "c-events",
+      "name": "Events",
+      "blurb": "Summits, awards and kick-offs, cut while the room is still warm."
+    },
+    {
+      "id": "c-doc",
+      "name": "Documentary & social",
+      "blurb": "People and places: campaign films and short docs."
     }
-  ]
+  ],
+  "opener": "IbJaMDr382k"
 }

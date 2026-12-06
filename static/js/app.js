@@ -193,26 +193,24 @@ function initReveal() {
 async function loadWork() {
   const data   = await fetch('data/videos.json').then(r => r.json()).catch(() => ({ videos: [] }));
   const videos = data.videos || [];
-  const projMeta = {};
-  (data.projects || []).forEach(p => { if (p && p.id) projMeta[p.id] = p; });
 
-  // Group the flat list into items: a single film, or a project of films.
-  // A project sits where its first film sits.
-  const items = [];
-  const projItem = {};
-  videos.forEach((v, i) => {
-    const pid = v.project && projMeta[v.project] ? v.project : '';
-    if (!pid) { items.push({ kind: 'film', idx: i }); return; }
-    if (!projItem[pid]) { projItem[pid] = { kind: 'project', id: pid, meta: projMeta[pid], films: [] }; items.push(projItem[pid]); }
-    projItem[pid].films.push(i);
-  });
-  const filmProject = {};
-  items.filter(it => it.kind === 'project').forEach(p => p.films.forEach((i, n) => { filmProject[i] = { p, n }; }));
-  const nProjects = items.filter(it => it.kind === 'project').length;
+  // Opening film + numbered chapters. Each film names its chapter; list order
+  // is the order inside a chapter (top film = the big one). Films with no
+  // chapter that aren't the opener are parked in Rig and not shown.
+  let chapters = (data.chapters || []).filter(c => c && c.id);
+  if (!data.chapters) chapters = [{ id: '_all', name: '', blurb: '' }];   // older data: one plain run
+  const known = new Set(chapters.map(c => c.id));
+  const openIdx = Math.max(0, videos.findIndex(v => v.youtubeId === data.opener));
+  const groups = chapters.map(c => ({ c, films: videos.map((v, i) => i).filter(i =>
+    i !== openIdx && (c.id === '_all' ? true : v_ch(videos[i]) === c.id)) })).filter(g => g.films.length);
+  function v_ch(v) { return known.has(v.chapter) ? v.chapter : ''; }
+  const filmChapter = {};
+  groups.forEach((g, gi) => g.films.forEach((i, n) => { filmChapter[i] = { g, gi, n }; }));
+  const shown = groups.reduce((a, g) => a + g.films.length, 0) + (videos.length ? 1 : 0);
 
   const countEl = $('work-count');
-  if (countEl) countEl.textContent = videos.length + ' film' + (videos.length !== 1 ? 's' : '') +
-    (nProjects ? ' · ' + nProjects + ' project' + (nProjects !== 1 ? 's' : '') : '');
+  if (countEl) countEl.textContent = shown + ' film' + (shown !== 1 ? 's' : '') +
+    (groups.length > 1 ? ' · ' + groups.length + ' chapters' : '');
 
   if (!videos.length) return;
 
@@ -220,24 +218,28 @@ async function loadWork() {
   const annoEl   = $('work-anno');
   const bankEl   = $('work-sidebar');
   if (!stageEl || !annoEl || !bankEl) return;
+  bankEl.classList.add('work-chapters');
+  const moreBtn = $('work-more-btn');
+  if (moreBtn) { moreBtn.hidden = true; const w = moreBtn.closest('.photo-more-wrap'); if (w) w.classList.add('is-empty'); }
 
   let activeTile = null;
   const ytThumb = (v, q) => v.thumb || `https://img.youtube.com/vi/${v.youtubeId}/${q}.jpg`;
 
-  // ── Annotation: title, sub, and where you are in a project
+  // ── Annotation: title, sub, and where you are in a chapter
   function setAnno(v, i) {
-    const fp = filmProject[i];
+    const fc = filmChapter[i];
+    const name = fc && fc.g.c.name;
     annoEl.innerHTML =
       `<span class="work-anno-title">${escapeHtml(v.title)}</span>` +
       (v.sub ? `<span class="work-anno-sep"> · </span><span class="work-anno-sub">${escapeHtml(v.sub)}</span>` : '') +
-      (fp ? `<span class="work-anno-sep"> · </span><span class="work-anno-sub">` +
-            ((v.sub || '').toLowerCase().includes((fp.p.meta.name || '').toLowerCase()) ? '' : escapeHtml(fp.p.meta.name || 'Project') + ' · ') +
-            `${fp.n + 1} of ${fp.p.films.length}</span>` +
-            (fp.p.films.length > 1 ? `<button class="work-anno-next" type="button">Next in project →</button>` : '') : '');
+      (fc && name ? `<span class="work-anno-sep"> · </span><span class="work-anno-sub">${escapeHtml(name)} · ${fc.n + 1} of ${fc.g.films.length}</span>` +
+            (fc.g.films.length > 1 ? `<button class="work-anno-next" type="button">Next in chapter →</button>` : '') : '');
     const nx = annoEl.querySelector('.work-anno-next');
     if (nx) nx.addEventListener('click', () => {
-      const next = fp.p.films[(fp.n + 1) % fp.p.films.length];
+      const next = fc.g.films[(fc.n + 1) % fc.g.films.length];
       const tile = bankEl.querySelector(`.work-tile[data-idx="${next}"]`);
+      const box = tile && tile.closest('.work-ch');
+      if (box && tile.closest('.work-ch-rest') && !box.classList.contains('is-open')) box.querySelector('.work-ch-all').click();
       if (tile) activateTile(tile, next, false);
     });
   }
@@ -266,7 +268,7 @@ async function loadWork() {
 
   function maybeScrollToPlayer() {
     const rect = stageEl.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > window.innerHeight) smoothScrollTo(stageEl, 600);
+    if (rect.top < 0 || rect.top > window.innerHeight * 0.4) smoothScrollTo(stageEl, 600);
   }
 
   function activateTile(tile, i, scroll = true) {
@@ -277,131 +279,72 @@ async function loadWork() {
     if (scroll) maybeScrollToPlayer();
   }
 
-  showPoster(videos[0], 0);
+  showPoster(videos[openIdx], openIdx);
 
-  // ── A single film tile (unchanged look)
-  function filmTile(i) {
+  // ── A film tile. `big` gets the sharper still.
+  function filmTile(i, cls = '') {
     const v = videos[i];
-    return `<div class="work-tile" data-idx="${i}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)}">` +
+    const big = cls.includes('work-tile--lead');
+    const hq = ytThumb(v, 'hqdefault');
+    const src = big && !v.thumb ? `https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg` : hq;
+    return `<div class="work-tile ${cls}" data-idx="${i}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">` +
       `<div class="work-tile-img-wrap">` +
-        `<img class="work-tile-img" src="${ytThumb(v, 'hqdefault')}" width="320" height="180" alt="${escapeHtml(v.title)}" loading="lazy">` +
+        `<img class="work-tile-img" src="${src}" width="320" height="180" alt="${escapeHtml(v.title)}" loading="lazy"` +
+        (big ? ` onload="if(this.naturalWidth<200&&this.src!=='${hq}')this.src='${hq}'" onerror="this.src='${hq}'"` : '') + `>` +
       `</div>` +
       `<div class="work-tile-meta">` +
-        `<div class="work-tile-title">${escapeHtml(v.title)}</div>` +
         (v.sub ? `<div class="work-tile-sub">${escapeHtml(v.sub)}</div>` : '') +
+        `<div class="work-tile-title">${escapeHtml(v.title)}</div>` +
       `</div>` +
     `</div>`;
   }
 
-  // ── Project layout: bands on a 3-column grid, always a clean rectangle.
-  //   Large → 2×2 with up to two films stacked beside it (one goes tall,
-  //   none and it goes full width). Wide → a full-width strip. Smalls run
-  //   three to a row; a lone one goes wide, a pair splits 2 + 1.
-  function projectCells(films) {
-    const size = i => ({ l: 'l', w: 'w' }[videos[i].size] || 's');
-    const cells = []; let row = 1, k = 0;
-    const put = (i, c, r, cs, rs) => cells.push({ i, c, r, cs, rs });
-    while (k < films.length) {
-      const i = films[k], s = size(i);
-      if (s === 'l') {
-        const side = [];
-        while (side.length < 2 && k + 1 + side.length < films.length && size(films[k + 1 + side.length]) !== 'l') side.push(films[k + 1 + side.length]);
-        if (!side.length) put(i, 1, row, 3, 2);
-        else {
-          put(i, 1, row, 2, 2);
-          if (side.length === 1) put(side[0], 3, row, 1, 2);
-          else { put(side[0], 3, row, 1, 1); put(side[1], 3, row + 1, 1, 1); }
-        }
-        row += 2; k += 1 + side.length;
-      } else if (s === 'w') {
-        put(i, 1, row, 3, 1); row += 1; k += 1;
+  // ── A chapter: number, name and line on the left (sticky), then one big
+  //    film, two beside it, and the rest unfolding under "All n films".
+  const total = groups.length;
+  bankEl.innerHTML = groups.map((g, gi) => {
+    const c = g.c, f = g.films;
+    const rest = f.slice(3);
+    return `<article class="work-ch" data-chapter="${escapeHtml(c.id)}">` +
+      `<header class="work-ch-lab">` +
+        (c.name ? `<span class="work-ch-n">${String(gi + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>` +
+                  `<h3 class="work-ch-name">${escapeHtml(c.name)}</h3>` : '') +
+        (c.blurb ? `<p class="work-ch-blurb">${escapeHtml(c.blurb)}</p>` : '') +
+        (rest.length ? `<button class="work-ch-all" type="button" aria-expanded="false">All ${f.length} films <span aria-hidden="true">→</span></button>` : '') +
+      `</header>` +
+      `<div class="work-ch-films">` +
+        filmTile(f[0], 'work-tile--lead') +
+        (f.length > 1 ? `<div class="work-ch-pair">${f.slice(1, 3).map(i => filmTile(i, 'work-tile--pair')).join('')}</div>` : '') +
+        (rest.length ? `<div class="work-ch-rest" hidden><div class="work-ch-grid">${rest.map(i => filmTile(i, 'work-tile--pair')).join('')}</div></div>` : '') +
+      `</div>` +
+    `</article>`;
+  }).join('');
+
+  // "All n films" unfolds the rest of a chapter in place
+  bankEl.querySelectorAll('.work-ch-all').forEach(btn => {
+    const box = btn.closest('.work-ch');
+    const restEl = box.querySelector('.work-ch-rest');
+    const n = box.querySelectorAll('.work-tile').length;
+    btn.addEventListener('click', () => {
+      const open = !box.classList.contains('is-open');
+      box.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.innerHTML = open ? 'Fewer <span aria-hidden="true">↑</span>' : `All ${n} films <span aria-hidden="true">→</span>`;
+      if (open) {
+        restEl.hidden = false;
+        restEl.style.height = '0px';
+        requestAnimationFrame(() => { restEl.style.height = restEl.scrollHeight + 'px'; });
+        restEl.addEventListener('transitionend', function done() { if (box.classList.contains('is-open')) restEl.style.height = ''; restEl.removeEventListener('transitionend', done); });
       } else {
-        const run = [];
-        while (run.length < 3 && k + run.length < films.length && size(films[k + run.length]) === 's') run.push(films[k + run.length]);
-        if (run.length === 1) put(run[0], 1, row, 3, 1);
-        else if (run.length === 2) { put(run[0], 1, row, 2, 1); put(run[1], 3, row, 1, 1); }
-        else run.forEach((j, n) => put(j, n + 1, row, 1, 1));
-        row += 1; k += run.length;
+        restEl.style.height = restEl.scrollHeight + 'px';
+        requestAnimationFrame(() => { restEl.style.height = '0px'; });
+        restEl.addEventListener('transitionend', function done() { if (!box.classList.contains('is-open')) restEl.hidden = true; restEl.removeEventListener('transitionend', done); });
+        if (box.getBoundingClientRect().top < 0) smoothScrollTo(box, 500);
       }
-    }
-    return cells;
-  }
-
-  function projectBlock(p, nth) {
-    const m = p.meta;
-    const cells = projectCells(p.films).map(c => {
-      const v = videos[c.i];
-      const big = c.cs > 1 || c.rs > 1;
-      const hq = ytThumb(v, 'hqdefault');
-      const src = big && !v.thumb ? `https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg` : hq;
-      return `<div class="work-tile work-ptile" data-idx="${c.i}" role="button" tabindex="0" aria-label="${escapeHtml(v.title)}"` +
-        ` style="grid-column:${c.c} / span ${c.cs};grid-row:${c.r} / span ${c.rs}">` +
-        `<div class="work-tile-img-wrap">` +
-          `<img class="work-tile-img" src="${src}" alt="${escapeHtml(v.title)}" loading="lazy"` +
-          (big ? ` onload="if(this.naturalWidth<200&&this.src!=='${hq}')this.src='${hq}'" onerror="this.src='${hq}'"` : '') + `>` +
-          `<span class="work-ptile-title">${escapeHtml(v.title)}</span>` +
-        `</div>` +
-      `</div>`;
-    }).join('');
-    return `<div class="work-project${nth % 2 ? ' work-project--right' : ''}" data-project="${escapeHtml(p.id)}">` +
-      `<div class="work-project-head">` +
-        `<div class="work-project-kicker">Project · ${p.films.length} film${p.films.length !== 1 ? 's' : ''}</div>` +
-        `<h3 class="work-project-name">${escapeHtml(m.name || 'Project')}</h3>` +
-        (m.desc ? `<p class="work-project-desc">${escapeHtml(m.desc)}</p>` : '') +
-      `</div>` +
-      `<div class="work-project-films"><div class="work-project-grid">${cells}</div></div>` +
-    `</div>`;
-  }
-
-  let nth = 0;
-  bankEl.innerHTML = items.map(it => it.kind === 'film' ? filmTile(it.idx) : projectBlock(it, nth++)).join('');
-
-  // Projects span as many grid rows as they need (measured, so it holds at any width)
-  const projects = [...bankEl.querySelectorAll('.work-project')];
-  function sizeProjects() {
-    if (!projects.length) return;
-    const one = bankEl.querySelector(':scope > .work-tile');
-    const gap = parseFloat(getComputedStyle(bankEl).rowGap) || 0;
-    const unit = one ? one.getBoundingClientRect().height : 200;
-    const cols = getComputedStyle(bankEl).gridTemplateColumns.split(' ').length;
-    projects.forEach(p => {
-      // Full-width (phones): nothing sits beside it, so it just takes its natural height
-      p.classList.toggle('is-natural', cols <= 2);
-      if (cols <= 2) { p.style.gridRow = ''; return; }
-      // natural height = header + films at true 16:9, measured unstretched
-      p.style.gridRow = ''; p.classList.add('is-measuring');
-      const h = p.getBoundingClientRect().height;
-      p.classList.remove('is-measuring');
-      p.style.gridRow = 'span ' + Math.max(2, Math.ceil((h + gap) / (unit + gap) - 0.15));
     });
-  }
-  sizeProjects();
-  let rt = null;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(sizeProjects, 120); });
-
-  // Fold at two and a half rows, but never through the middle of a project
-  setupFold(bankEl, $('work-more-btn'), () => {
-    sizeProjects();
-    let h = rowsHeight(bankEl, 2.55);
-    if (!h) return h;
-    const top0 = bankEl.getBoundingClientRect().top;
-    const one = bankEl.querySelector(':scope > .work-tile');
-    const step = one ? one.getBoundingClientRect().height : 200;
-    for (let moved = true; moved;) {
-      moved = false;
-      projects.forEach(p => {
-        const r = p.getBoundingClientRect();
-        const t = r.top - top0, b = r.bottom - top0;
-        const want = b + Math.max(step * 0.55, 200);
-        if (t < h && b > h - 60 && want > h + 1) { h = want; moved = true; }
-      });
-    }
-    return h;
   });
 
   const tiles = bankEl.querySelectorAll('.work-tile');
-  activeTile = bankEl.querySelector('.work-tile[data-idx="0"]');
-  if (activeTile) activeTile.classList.add('work-tile--active');
 
   // ── Living thumbnails + activation
   const YT_FRAMES = ['mq1.jpg', 'mq2.jpg', 'mq3.jpg'];

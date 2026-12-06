@@ -83,25 +83,33 @@ def build_block():
     # Tools deliberately left out: the site sells stories and ideas, not software.
 
     if videos and "home" not in hidden:
-        out.append(f"<h2>Selected Work — {len(videos)} films</h2>")
-        out.append("<ul>")
-        projects = {p.get("id"): p for p in load("videos.json", {}).get("projects", []) if p.get("id")}
-        seen = set()
-        for v in videos:
-            pid = v.get("project")
-            if pid in projects:
-                if pid in seen:
-                    continue
-                seen.add(pid)
-                p = projects[pid]
-                films = [esc(x.get("title")) for x in videos if x.get("project") == pid]
-                desc = esc(p.get("desc"))
-                out.append(f"<li>{esc(p.get('name'))}" + (f" — {desc}" if desc else "")
-                           + "<ul>" + "".join(f"<li>{t}</li>" for t in films) + "</ul></li>")
-                continue
-            title = esc(v.get("title"))
+        work = load("videos.json", {})
+        chapters = [c for c in work.get("chapters", []) if c.get("id")]
+        opener = next((v for v in videos if v.get("youtubeId") == work.get("opener")), None)
+        if "chapters" not in work:
+            chapters, opener = [{"id": "_all", "name": "", "blurb": ""}], videos[0]
+
+        def film_li(v):
             sub = esc(v.get("sub"))
-            out.append(f"<li>{title}" + (f" — {sub}" if sub else "") + "</li>")
+            return f"<li>{esc(v.get('title'))}" + (f" — {sub}" if sub else "") + "</li>"
+
+        groups = []
+        for c in chapters:
+            films = [v for v in videos if v is not opener and (c["id"] == "_all" or v.get("chapter") == c["id"])]
+            if films:
+                groups.append((c, films))
+        shown = sum(len(f) for _, f in groups) + (1 if opener else 0)
+        out.append(f"<h2>Selected Work — {shown} films</h2>")
+        out.append("<ul>")
+        if opener:
+            out.append(film_li(opener))
+        for c, films in groups:
+            if not c.get("name"):
+                out += [film_li(v) for v in films]
+                continue
+            blurb = esc(c.get("blurb"))
+            out.append(f"<li>{esc(c.get('name'))}" + (f" — {blurb}" if blurb else "")
+                       + "<ul>" + "".join(film_li(v) for v in films) + "</ul></li>")
         out.append("</ul>")
 
     # Archive: client names only. "Inspire" holds other people's reference
